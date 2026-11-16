@@ -883,6 +883,8 @@ const INITIAL_STUDENTS = [
   // 서찬영은 재입학생이지만 빠진 번호를 물려주지 않고 새 번호를 준다.
   { id:'r12', name:'서찬영', group:'라디스', birthDate:'2008-01-14', gender:'남', grade:'고3', phone:'010-3159-8114', parentPhone:'', teacher:'', status:'활동중', memo:'' },
   { id:'r13', name:'김윤서', group:'라디스', birthDate:'2010-03-13', gender:'여', grade:'고1', phone:'010-3690-7303', parentPhone:'', teacher:'', status:'활동중', memo:'' },
+  // 26년 가을 신입생 편입 3차 (2026-11-16) — 워십(라디스)으로 올라온 이은수.
+  { id:'r14', name:'이은수', group:'라디스', birthDate:'2010-07-16', gender:'여', grade:'고1', phone:'010-4704-8660', parentPhone:'', teacher:'', status:'활동중', memo:'' },
   // 액기스 (박하영·장주환 제외, 악기 추가)
   { id:'a1', name:'김유찬', group:'액기스', birthDate:'2008-05-14', gender:'남', grade:'고3', lineupService:'1부', instrument:'드럼', phone:'010-8246-3209', parentPhone:'', teacher:'', status:'활동중', memo:'' },
   { id:'a2', name:'정하연', group:'액기스', birthDate:'2008-11-21', gender:'여', grade:'고3', lineupService:'2부', instrument:'건반', phone:'010-5719-2830', parentPhone:'', teacher:'', status:'활동중', memo:'' },
@@ -1332,6 +1334,15 @@ function loadState() {
       if (seed) state.students.push(JSON.parse(JSON.stringify(seed)));
     });
     state._fall2026Intake2 = true;
+  }
+  // 26년 가을 신입생 편입 3차(워십 이은수) — 위와 같은 이유로 코드에서도 한 번 채워 둔다.
+  if (!state._fall2026Intake3) {
+    ['r14'].forEach(id => {
+      if (state.students.some(x => x.id === id)) return;
+      const seed = INITIAL_STUDENTS.find(x => x.id === id);
+      if (seed) state.students.push(JSON.parse(JSON.stringify(seed)));
+    });
+    state._fall2026Intake3 = true;
   }
   // gate '.' and '' → 'O' for weeks with existing data
   if (!state._gateMigrated) {
@@ -2030,6 +2041,20 @@ function initFirestore() {
           if (!cur.phone) cur.phone = seed.phone;
         });
         state._fall2026Profile2 = true;
+        saveState();
+      }
+
+      // 3차 편입생(이은수) 생일·학년도 같은 방식으로 채운다.
+      if (!state._fall2026Profile3) {
+        ['r14'].forEach(id => {
+          const cur = state.students.find(x => x.id === id);
+          const seed = INITIAL_STUDENTS.find(x => x.id === id);
+          if (!cur || !seed) return;
+          if (!cur.birthDate) cur.birthDate = seed.birthDate;
+          if (!cur.grade) cur.grade = seed.grade;
+          if (!cur.phone) cur.phone = seed.phone;
+        });
+        state._fall2026Profile3 = true;
         saveState();
       }
 
@@ -9938,7 +9963,7 @@ try {
 // 앱 자동 업데이트
 // ==========================================
 // sw.js의 APP_BUILD와 반드시 같은 값이어야 한다. 배포할 때 둘 다 올린다.
-const APP_BUILD = '2026-11-09.2';
+const APP_BUILD = '2026-11-16.1';
 try {
   const _badge = document.getElementById('build-badge');
   if (_badge) _badge.textContent = 'v' + APP_BUILD;
