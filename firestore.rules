@@ -98,8 +98,13 @@ service cloud.firestore {
     // (2026-11-06). 한 주가 한 칸이면 달력 한 달을 펴도 대여섯 번이면 된다.
     // 지움은 칸을 없애지 않고 {del:true} 표시를 남긴다 — 이미 받아 둔 다른
     // 기기도 지워진 것을 알아야 하므로.
+    // ⚠️ 항목 수가 줄어드는 쓰기는 거부한다. 지움도 칸을 남기므로 정상이라면
+    // 줄 일이 없다. 2026-11-20 옛 앱이 빈 묶음({})을 merge로 적어 8주치가 통째로
+    // 지워졌다 — 옛 버전이 남은 폰이 있어도 서버가 막아 준다.
     match /qtWeeks/{document} {
-      allow read, create, update: if true;
+      allow read, create: if true;
+      allow update: if request.resource.data.get('entries', {}).size()
+                       >= resource.data.get('entries', {}).size();
       allow delete: if false;
     }
     match /qtImages/{document} {

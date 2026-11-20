@@ -1939,7 +1939,12 @@ function _qtFallbackWeek(wk) {
   _qtFellBack[wk] = true;
   _db.collection('qtSubmissions')
     .where('date', '>=', _qtWeekStartOf(wk)).where('date', '<=', wk)
-    .get().then(snap => {
+    // 반드시 서버에서 받는다. 전파가 약한 폰에서는 get()이 오류 대신 '캐시에 든
+    // 것'(대개 빈 결과)을 돌려주는데, 그걸 '이 주는 0건'으로 믿고 묶음에 적으면
+    // 그 주 전원의 큐티가 서버에서 통째로 지워진다(2026-11-20, 10/3~11/21 8주가
+    // 0건이 된 사고).
+    .get({ source: 'server' }).then(snap => {
+      if (snap.metadata && snap.metadata.fromCache) { _qtFellBack[wk] = false; return; }
       if (!state.qtDayChecks) state.qtDayChecks = {};
       let n = 0;
       const entries = {};
@@ -1974,7 +1979,10 @@ function _qtWeekIsFull(doc) {
 // full=true는 '예전 자리를 한 주치 통째로 훑어 옮겼다'는 뜻으로만 붙인다.
 function _qtWriteWeekRollup(wk, entries, full) {
   if (!_FS_OK) return;
-  const payload = { week: wk, entries: entries || {} };
+  // ⚠️ 빈 entries({})는 절대 보내지 않는다. 파이어스토어는 merge라도 빈 맵을
+  // '이 값으로 바꿔라'로 받아 그 주에 쌓인 기록을 전부 지운다.
+  const payload = { week: wk };
+  if (entries && Object.keys(entries).length) payload.entries = entries;
   if (full) payload.full = true;
   try {
     _db.collection('qtWeeks').doc(wk).set(payload, { merge: true })
@@ -9963,7 +9971,7 @@ try {
 // 앱 자동 업데이트
 // ==========================================
 // sw.js의 APP_BUILD와 반드시 같은 값이어야 한다. 배포할 때 둘 다 올린다.
-const APP_BUILD = '2026-11-16.1';
+const APP_BUILD = '2026-11-20.1';
 try {
   const _badge = document.getElementById('build-badge');
   if (_badge) _badge.textContent = 'v' + APP_BUILD;
