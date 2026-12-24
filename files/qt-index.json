@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-10-27T07:29:29+00:00",
+ "updatedAt": "2026-12-24T17:10:56+00:00",
  "months": {
   "2026-06": {
    "label": "6월 청소년 큐티 PDF",
@@ -35,6 +35,16 @@
    "label": "12월 청소년 큐티 PDF",
    "href": "files/2026-12/youth-qt-2026-12.pdf",
    "size": "8MB"
+  },
+  "2027-01": {
+   "label": "1월 청소년 큐티 PDF",
+   "href": "files/2027-01/youth-qt-2027-01.pdf",
+   "size": "7MB"
+  },
+  "2027-02": {
+   "label": "2월 청소년 큐티 PDF",
+   "href": "files/2027-02/youth-qt-2027-02.pdf",
+   "size": "6MB"
   }
  }
 }
