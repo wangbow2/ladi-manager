@@ -1781,6 +1781,8 @@ function _applyFsData(fsData) {
   try { localStorage.setItem('radi_v4', JSON.stringify({...state, currentUser: localUser, page: state.page})); } catch(e) {}
   // 서버 데이터가 New 소그룹을 아직 안 가졌으면 적용 후 서버에 반영
   if (_applyLoveGroupMigration()) saveState();
+  // 로그인 화면이 서버 동기화보다 먼저 그려졌다면 최신 명단으로 다시 만든다.
+  if (!state.currentUser) showLoginScreen();
 }
 
 // 2026-06-09 전체 덮어쓰기 사고 이전 로컬 사본이 남은 기기에서 서버 공란만 복구한다.
@@ -9997,7 +9999,7 @@ try {
 // 앱 자동 업데이트
 // ==========================================
 // sw.js의 APP_BUILD와 반드시 같은 값이어야 한다. 배포할 때 둘 다 올린다.
-const APP_BUILD = '2026-11-20.1';
+const APP_BUILD = '2026-12-27.1';
 try {
   const _badge = document.getElementById('build-badge');
   if (_badge) _badge.textContent = 'v' + APP_BUILD;
