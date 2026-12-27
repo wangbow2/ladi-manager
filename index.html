@@ -159,8 +159,6 @@
     padding:1.5px 3px; border-radius:999px; pointer-events:none;
     box-shadow:0 1px 3px rgba(0,0,0,.28); animation:navNewPulse 2s ease-in-out infinite; }
   @keyframes navNewPulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.14); } }
-  #nav-gate svg { stroke:#6D28D9 !important; }
-  #nav-gate span:not(.nav-new) { color:#6D28D9 !important; font-weight:700; }
   @media (prefers-reduced-motion: reduce) { .nav-new { animation:none; } }
   nav .nav-btn span { font-size:10.5px; letter-spacing:-.04em; white-space:nowrap; }
   nav .nav-btn svg { width:21px; height:21px; }
@@ -419,11 +417,6 @@
     <button class="nav-btn flex flex-col items-center py-1 px-2" onclick="navigate('birthday')" id="nav-birthday">
       <svg class="w-6 h-6 stroke-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
       <span class="text-xs mt-0.5 font-medium text-gray-500">생일</span>
-    </button>
-    <button class="nav-btn flex flex-col items-center py-1 px-2" onclick="navigate('gate')" id="nav-gate">
-      <svg class="w-6 h-6 stroke-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg>
-      <span class="text-xs mt-0.5 font-medium text-gray-500">가테</span>
-      <span class="nav-new">NEW</span>
     </button>
     <button class="nav-btn flex flex-col items-center py-1 px-2" onclick="navigate('students')" id="nav-students">
       <svg class="w-6 h-6 stroke-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -4302,7 +4295,6 @@ function renderDashboard() {
           <button onclick="navigate('birthday')"><svg viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>생일</span></button>
         </div>
       </div>
-      ${gateHomeCard()}
 
       ${qtCommentInboxCard()}
       ${homeSlideCard()}
@@ -4655,7 +4647,6 @@ function renderMemberDashboard() {
           <button onclick="navigate('birthday')" class="bg-pink-50 text-pink-700 rounded-xl py-3 font-semibold text-sm flex items-center justify-center gap-2" style="min-height:52px">🎂 생일</button>
           <button onclick="navigate('mypage')" class="bg-blue-50 text-blue-700 rounded-xl py-3 font-semibold text-sm flex items-center justify-center gap-2" style="min-height:52px">👤 마이페이지</button>
         </div>
-        <div class="mt-2">${gateHomeCard()}</div>
       </div>
     </div>
   `;
