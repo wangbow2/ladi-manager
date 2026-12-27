@@ -2944,8 +2944,12 @@ function isBirthdayThisWeek(birthDate) {
   return diff >= 0 && diff <= 7;
 }
 
+function listedStudents() {
+  return state.students.filter(s => !GRADUATED_STUDENT_IDS.has(s.id) && s.status !== '졸업');
+}
+
 function activeStudents() {
-  return state.students.filter(s => s.status === '활동중');
+  return listedStudents().filter(s => s.status === '활동중');
 }
 
 function monthName(ym) {
@@ -4726,7 +4730,7 @@ function renderStudents() {
   }
   const group = state.currentGroup || '전체';
   const query = _studentSearchQuery.toLowerCase();
-  let filtered = state.students;
+  let filtered = listedStudents();
   if (group !== '전체') filtered = filtered.filter(s=>s.group===group);
   if (query) filtered = filtered.filter(s => s.name.toLowerCase().includes(query));
 
@@ -4927,7 +4931,7 @@ function renderCheckTable() {
 
 function openJuneWeek1Recovery() {
   if (!isLeader()) return;
-  const students = state.students.filter(s => s.status === '활동중' && s.group !== '팀장');
+  const students = activeStudents().filter(s => s.group !== '팀장');
   const gateOptions = ['', 'O', 'X'];
   const attendanceOptions = ['', 'O', '지각', '결석', '기타'];
   const optionHtml = (values, current) => values.map(v =>
@@ -4992,7 +4996,7 @@ function saveJuneWeek1Recovery() {
 
 function renderCheckTableView(month, weeks) {
   if (isMember()) { renderMemberCheckView(month, weeks); return; }
-  const students = state.students.filter(s=>s.status==='활동중');
+  const students = activeStudents();
   const groups = ['팀장','솔라디','라디스','액기스'];
   const wi = checkWeekIdx;
   const w = weeks[wi];
@@ -5102,7 +5106,7 @@ function renderMemberCheckView(month, weeks) {
 
 function renderCheckCards(month, weeks) {
   if (isMember()) { renderMemberCheckView(month, weeks); return; }
-  const students = state.students.filter(s=>s.status==='활동중');
+  const students = activeStudents();
   const groups = ['팀장','솔라디','라디스','액기스'];
   const wi = checkWeekIdx;
   const w = weeks[wi];
