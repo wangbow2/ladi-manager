@@ -852,7 +852,7 @@ const INITIAL_STUDENTS = [
   { id:'t6', name:'손민수', group:'팀장', birthDate:'', gender:'남', grade:'팀장', lineupService:'1부', instrument:'일렉기타', role:'팀장', phone:'010-6711-9482', parentPhone:'', teacher:'', status:'군복무', memo:'군복무 중' },
   // 솔라디 (김기쁨 제외) — 08년생:고3, 09년생:고2, 10년생:고1
   { id:'s1', name:'김유니스', group:'솔라디', birthDate:'2009-06-01', gender:'여', grade:'고2', lineupService:'1부', phone:'010-4412-7889', parentPhone:'', teacher:'', status:'활동중', memo:'' },
-  { id:'s2', name:'김주하', group:'솔라디', birthDate:'2008-04-29', gender:'남', grade:'고3', lineupService:'1부', phone:'010-4849-5104', parentPhone:'', teacher:'', status:'활동중', memo:'' },
+  { id:'s2', name:'김주하', group:'팀장', birthDate:'2008-04-29', gender:'남', grade:'팀장', lineupService:'1부', phone:'010-4849-5104', parentPhone:'', teacher:'', role:'팀장', status:'활동중', memo:'' },
   { id:'s6', name:'유소연', group:'솔라디', birthDate:'2009-03-18', gender:'여', grade:'고2', lineupService:'2부', phone:'010-9448-5007', parentPhone:'', teacher:'', status:'활동중', memo:'' },
   { id:'s7', name:'남강현', group:'솔라디', birthDate:'2009-10-02', gender:'남', grade:'고2', lineupService:'1부', phone:'010-2202-4637', parentPhone:'', teacher:'', status:'활동중', memo:'' },
   { id:'s9', name:'김예원', group:'솔라디', birthDate:'2010-05-06', gender:'여', grade:'고1', lineupService:'2부', phone:'010-7317-9410', parentPhone:'', teacher:'', status:'활동중', memo:'' },
@@ -877,7 +877,7 @@ const INITIAL_STUDENTS = [
   // 26년 가을 신입생 편입 3차 (2026-11-16) — 워십(라디스)으로 올라온 이은수.
   { id:'r14', name:'이은수', group:'라디스', birthDate:'2010-07-16', gender:'여', grade:'고1', phone:'010-4704-8660', parentPhone:'', teacher:'', status:'활동중', memo:'' },
   // 액기스 (박하영·장주환 제외, 악기 추가)
-  { id:'a1', name:'김유찬', group:'액기스', birthDate:'2008-05-14', gender:'남', grade:'고3', lineupService:'1부', instrument:'드럼', phone:'010-8246-3209', parentPhone:'', teacher:'', status:'활동중', memo:'' },
+  { id:'a1', name:'김유찬', group:'팀장', birthDate:'2008-05-14', gender:'남', grade:'팀장', lineupService:'1부', instrument:'드럼', phone:'010-8246-3209', parentPhone:'', teacher:'', role:'팀장', status:'활동중', memo:'' },
   { id:'a4', name:'방선율', group:'액기스', birthDate:'2009-10-07', gender:'여', grade:'고2', lineupService:'1부', instrument:'일렉기타', phone:'010-2063-1975', parentPhone:'', teacher:'', status:'활동중', memo:'' },
   { id:'a5', name:'김시환', group:'액기스', birthDate:'2010-06-11', gender:'남', grade:'고1', lineupService:'2부', instrument:'건반', phone:'010-4825-7757', parentPhone:'', teacher:'', status:'활동중', memo:'' },
   { id:'a6', name:'박인혁', group:'액기스', birthDate:'2010-12-24', gender:'남', grade:'고1', lineupService:'1부', instrument:'베이스기타', phone:'010-4083-1661', parentPhone:'', teacher:'', status:'활동중', memo:'' },
@@ -887,8 +887,17 @@ const INITIAL_STUDENTS = [
 
 // 2026 졸업생 정리: 홈페이지 명단과 저장된 기존 상태에서 함께 제외한다.
 const GRADUATED_STUDENT_IDS = new Set(['s3','s4','s5','r1','r2','r3','r4','r11','r12','a2']);
+const TEAM_LEADER_MOVES = { s2: { group:'팀장', grade:'팀장', role:'팀장' }, a1: { group:'팀장', grade:'팀장', role:'팀장' } };
 function applyGraduationCleanup() {
   let changed = false;
+  (state.students || []).forEach(s => {
+    const move = TEAM_LEADER_MOVES[s.id];
+    if (!move) return;
+    if (s.group !== move.group || s.grade !== move.grade || s.role !== move.role) {
+      Object.assign(s, move);
+      changed = true;
+    }
+  });
   const before = state.students || [];
   const after = before.filter(s => !GRADUATED_STUDENT_IDS.has(s.id));
   if (after.length !== before.length) { state.students = after; changed = true; }
